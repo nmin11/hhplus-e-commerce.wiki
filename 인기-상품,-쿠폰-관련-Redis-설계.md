@@ -42,7 +42,7 @@ ZREVRANGE product:rank:3d:20250510 0 4 WITHSCORES
 
 - 자료구조: List
 - Redis Key Pattern: `coupon:tokens:{couponId}`
-- Members of key: TBD
+- Members of key: `cpn-1`, `cpn-2`, `cpn-3`, ...
 
 **사용자 보유 쿠폰**
 
