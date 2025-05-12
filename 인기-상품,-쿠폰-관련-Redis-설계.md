@@ -63,7 +63,7 @@
 1. 쿠폰 발급 여부 확인  
    - `SISMEMBER coupon:issued:{couponId} {customerId}`
 
-2. 쿠폰 수량 차감 (조건부 DECR 필요)  
+2. 쿠폰 수량 차감
    - `DECR coupon:stock:{couponId}`  
 
 3. 쿠폰 발급 사용자 기록  
