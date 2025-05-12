@@ -52,8 +52,8 @@
 
 ### 🆕 신규 쿠폰 생성
 
-- 쿠폰 총 수량을 Redis `String` 값으로 초기화
-  - DB에서 쿠폰 생성 로직 수행
+- DB에서 쿠폰 생성 로직 수행
+- Redis에서 쿠폰 총 수량을 String 값으로 초기화
   - `SET coupon:stock:{couponId} 100`
 
 ### 🎫 쿠폰 발급
