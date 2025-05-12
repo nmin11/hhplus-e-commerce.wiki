@@ -53,9 +53,13 @@
 ### 🆕 신규 쿠폰 생성
 
 - 쿠폰 수량만큼 member 값들을 생성하고 `LPUSH`
+  - `LPUSH coupon:tokens:{couponId} cpn-1 cpn-2 cpn-3 ...`
 
 ### 🎫 쿠폰 발급
 
-- 쿠폰 발급 여부 확인 `SISMEMBER`
-- 쿠폰 수량 차감 `LPOP`
-- 쿠폰 발급 사용자 기록 `SADD`
+- 쿠폰 발급 여부 확인
+  - `SISMEMBER coupon:issued:{couponId} {customerId}`
+- 쿠폰 수량 차감
+  - `LPOP coupon:tokens:{couponId}`
+- 쿠폰 발급 사용자 기록
+  - `SADD coupon:issued:{couponId} {customerId}`
