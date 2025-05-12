@@ -4,6 +4,7 @@
 
 - 자료구조: Sorted Set
 - Redis Key Pattern: `product:rank:3d:20250510`
+- Members of key: TBD
 
 ### 🕛 스케줄러 (00:00 실행)
 
