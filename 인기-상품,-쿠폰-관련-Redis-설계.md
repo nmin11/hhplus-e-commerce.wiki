@@ -20,16 +20,13 @@
 
 - `ZUNIONSTORE product:rank:3d:20250512 3 product:sales:20250510 product:sales:20250511 product:sales:20250512`
 - `EXPIREAT product:rank:3d:20250512 오늘-자정`
+- `ZREVRANGE product:rank:3d:20250510 0 4 WITHSCORES` 조회 후 캐시 저장
 
 ### 💰 주문 결제 시 상품 판매량 갱신
 
-- `ZINCRBY product:sales:{today} {salesCount} {productId}`
-
-### 📊 인기 상품 조회 기능
-
-- `ZREVRANGE product:rank:3d:20250510 0 4 WITHSCORES`
-  - 상품 ID, 판매량 조회
-- 상품 ID를 통해 상품 추가 정보를 DB로부터 조회 후 반환
+- DB `statistic` 테이블에 데이터 저장
+- 비동기 방식으로 `ZINCRBY product:sales:{today} {salesCount} {productId}`
+  - `@TransactionalEventListener` 활용
 
 ### 🤔 3일이 아닌 다른 기간으로 API 요청을 한다면?
 
@@ -56,17 +53,19 @@
 ### 🆕 신규 쿠폰 생성
 
 - 쿠폰 총 수량을 Redis `String` 값으로 초기화
+  - 기존의 DB 쿠폰 생성 로직
   - `SET coupon:stock:{couponId} 100`
 
 ### 🎫 쿠폰 발급
 
 1. 쿠폰 발급 여부 확인  
    - `SISMEMBER coupon:issued:{couponId} {customerId}`
-
 2. 쿠폰 수량 차감
    - `DECR coupon:stock:{couponId}`  
-
 3. 쿠폰 발급 사용자 기록  
    - `SADD coupon:issued:{couponId} {customerId}`
+4. DB 동기화
+   - `coupon` 및 `customer_coupon` 테이블에도 반영
+   - Redis 작업 이후 동기 방식으로 진행
 
 ❗ 원자성보장을 위한 Lua Script 작성 필요
