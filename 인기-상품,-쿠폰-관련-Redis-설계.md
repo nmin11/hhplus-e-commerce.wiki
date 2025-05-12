@@ -2,25 +2,28 @@
 
 ### 🏗️ Redis 설계
 
-- 자료구조: Sorted Set
+**3일 간 인기 상품**
+
+- 자료구조: Sorted Sets
 - Redis Key Pattern: `product:rank:3d:20250510`
 - Members of key: `{productId}`
+- TTL: 4일
 
-### 🕛 스케줄러 (00:00 실행)
+**날짜별 인기 상품**
 
-- 최근 3일간 인기 상품 랭킹 생성
-- 작업:
-  - DB를 통해 상품 통계 데이터 조회
-  - `ZADD`로 3일 내 상품별 판매량 저장
-  - 판매량이 0인 상품은 제외
-  - `EXPIRE`로 TTL 24시간 설정
+- 자료구조: Sorted Sets
+- Redis Key Pattern: `product:sales:20250510`
+- Members of key: `{productId}`
+- TTL: 1일
+
+### 📅 스케줄러 (00:00 실행)
+
+- `ZUNIONSTORE product:rank:3d:20250512 3 product:sales:20250510 product:sales:20250511 product:sales:20250512`
+- `EXPIREAT product:rank:3d:20250512 오늘-자정`
 
 ### 💰 주문 결제 시 상품 판매량 갱신
 
-- 실시간 랭킹 갱신 작업
-- 작업:
-  - 해당 상품이 이미 ZSet member로 존재하면 score 갱신 → `ZINCRBY`
-  - 존재하지 않으면 신규 추가 → `ZADD`
+- `ZINCRBY product:sales:{today} {salesCount} {productId}`
 
 ### 📊 인기 상품 조회 기능
 
@@ -40,9 +43,9 @@
 
 **쿠폰 수량 관리**
 
-- 자료구조: List
-- Redis Key Pattern: `coupon:tokens:{couponId}`
-- Members of key: `cpn-1`, `cpn-2`, `cpn-3`, ...
+- 자료구조: Strings
+- Redis Key Pattern: `coupon:stock:{couponId}`
+- Values: 남은 수량
 
 **사용자 보유 쿠폰**
 
@@ -52,14 +55,18 @@
 
 ### 🆕 신규 쿠폰 생성
 
-- 쿠폰 수량만큼 member 값들을 생성하고 `LPUSH`
-  - `LPUSH coupon:tokens:{couponId} cpn-1 cpn-2 cpn-3 ...`
+- 쿠폰 총 수량을 Redis `String` 값으로 초기화
+  - `SET coupon:stock:{couponId} 100`
 
 ### 🎫 쿠폰 발급
 
-- 쿠폰 발급 여부 확인
-  - `SISMEMBER coupon:issued:{couponId} {customerId}`
-- 쿠폰 수량 차감
-  - `LPOP coupon:tokens:{couponId}`
-- 쿠폰 발급 사용자 기록
-  - `SADD coupon:issued:{couponId} {customerId}`
+1. 쿠폰 발급 여부 확인  
+   - `SISMEMBER coupon:issued:{couponId} {customerId}`
+
+2. 쿠폰 수량 차감 (조건부 DECR 필요)  
+   - `DECR coupon:stock:{couponId}`  
+
+3. 쿠폰 발급 사용자 기록  
+   - `SADD coupon:issued:{couponId} {customerId}`
+
+❗ 원자성보장을 위한 Lua Script 작성 필요
