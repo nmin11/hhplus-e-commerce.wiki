@@ -28,6 +28,8 @@
 ZREVRANGE product:rank:3d:20250510 0 4 WITHSCORES
 ```
 
+- member 값인 `productId`를 통해 상품 정보를 DB로부터 조회 후 반환
+
 ### 🤔 3일이 아닌 다른 기간으로 API 요청을 한다면?
 
 - 요청 시점에 DB 조회 후 캐싱
