@@ -7,14 +7,14 @@
 - 자료구조: Sorted Sets
 - Redis Key Pattern: `product:rank:3d:20250510`
 - Members of key: `{productId}`
-- TTL: 4일
+- TTL: 1일
 
 **날짜별 인기 상품**
 
 - 자료구조: Sorted Sets
 - Redis Key Pattern: `product:sales:20250510`
 - Members of key: `{productId}`
-- TTL: 1일
+- TTL: 4일
 
 ### 📅 스케줄러 (00:00 실행)
 
