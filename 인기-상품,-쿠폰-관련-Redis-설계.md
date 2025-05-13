@@ -43,12 +43,14 @@
 - 자료구조: Strings
 - Redis Key Pattern: `coupon:stock:{couponId}`
 - Values: 남은 수량
+- TTL: 쿠폰 만료 날짜
 
 **사용자 보유 쿠폰**
 
 - 자료구조: Set
 - Redis Key Pattern: `coupon:issued:{couponId}`
 - Members of key: `{customerId1}`, `{customerId2}`, `{customerId3}`, ...
+- TTL: 쿠폰 만료 날짜
 
 ### 🆕 신규 쿠폰 생성
 
