@@ -26,7 +26,7 @@ ZUNIONSTORE product:rank:3d:20250513 3 \
 ```
 
 ```sh
-EXPIREAT product:rank:3d:20250512 오늘-자정
+EXPIREAT product:rank:3d:20250512 {today-midnight}
 ```
 
 ```sh
