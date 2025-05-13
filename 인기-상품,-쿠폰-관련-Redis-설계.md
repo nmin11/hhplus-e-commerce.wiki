@@ -19,7 +19,7 @@
 ### 📅 스케줄러 (00:00 실행)
 
 ```sh
-ZUNIONSTORE product:rank:3d:20250513 3 \
+ZUNIONSTORE product:rank:3d:20250514 3 \
   product:sales:20250511 \
   product:sales:20250512 \
   product:sales:20250513
