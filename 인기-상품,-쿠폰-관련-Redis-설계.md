@@ -52,7 +52,7 @@
 
 **사용자 보유 쿠폰**
 
-- 자료구조: Set
+- 자료구조: Sets
 - Redis Key Pattern: `coupon:issued:{couponId}`
 - Members of key: `{customerId1}`, `{customerId2}`, `{customerId3}`, ...
 - TTL: 쿠폰 만료 날짜
