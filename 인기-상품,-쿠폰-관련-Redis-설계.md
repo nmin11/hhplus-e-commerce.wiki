@@ -30,10 +30,12 @@
 
 ### 🤔 3일이 아닌 다른 기간으로 API 요청을 한다면?
 
-요청 시점에 DB 조회 후 캐싱하는 방식
-
-- 해당 날짜 범위 이내의 날짜별 ZSet들이 마련되어 있다면 `ZUNIONSTORE`
-- 그렇지 않다면 DB로 직접 조회 (Redis를 사용하기 전 기존 로직)
+1. 요청된 날짜 범위 내의 `product:sales:{yyyyMMdd}` 키 존재 여부 확인
+2. 모든 키가 Redis에 존재할 경우 → `ZUNIONSTORE`로 조합하여 캐싱
+   - 생성된 키: `product:rank:{N}d:{yyyyMMdd}`
+   - TTL은 자정까지(`EXPIREAT`)
+3. 일부 키가 없을 경우 → DB에서 직접 통계 조회
+   - Redis는 사용하지 않고 기존 DB 로직 그대로 처리
 
 <br>
 
