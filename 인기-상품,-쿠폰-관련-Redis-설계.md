@@ -41,7 +41,7 @@ EXPIREAT product:rank:3d:20250512 {today-midnight}
 ZREVRANGE product:rank:3d:20250510 0 4 WITHSCORES
 ```
 
-- 마지막 조회 후 캐시 저장 (TTL 24h)
+- 마지막 조회 후 캐시 저장 (TTL 25h)
 
 ### 💰 주문 결제 시 상품 판매량 갱신
 
