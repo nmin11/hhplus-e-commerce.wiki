@@ -51,8 +51,15 @@ ZREVRANGE product:rank:3d:20250510 0 4 WITHSCORES
 
 ### 🤔 3일이 아닌 다른 기간으로 API 요청을 한다면?
 
-1. 요청된 날짜 범위 내의 `product:sales:{yyyyMMdd}` 키들을 `ZUNIONSTORE`로 조합하여 캐싱
-2. TTL 자정까지 세팅(`EXPIREAT`)
+7일 이내의 요청인 경우
+
+- 요청된 날짜 범위 내의 `product:sales:{yyyyMMdd}` 키들을 `ZUNIONSTORE`로 조합하여 캐싱
+- TTL 자정까지 세팅(`EXPIREAT`)
+
+7일보다 긴 기간의 요청인 경우
+
+- DB로부터 조회 후 캐싱
+- TTL 1시간
 
 ### 🤔 상품 랭킹 중에 동일한 판매량이 존재한다면?
 
