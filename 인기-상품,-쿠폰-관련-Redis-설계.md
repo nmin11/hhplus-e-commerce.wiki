@@ -51,12 +51,8 @@ ZREVRANGE product:rank:3d:20250510 0 4 WITHSCORES
 
 ### 🤔 3일이 아닌 다른 기간으로 API 요청을 한다면?
 
-1. 요청된 날짜 범위 내의 `product:sales:{yyyyMMdd}` 키 존재 여부 확인
-2. 모든 키가 Redis에 존재할 경우 → `ZUNIONSTORE`로 조합하여 캐싱
-   - 생성된 키: `product:rank:{N}d:{yyyyMMdd}`
-   - TTL은 자정까지(`EXPIREAT`)
-3. 일부 키가 없을 경우 → DB에서 직접 통계 조회
-   - Redis는 사용하지 않고 기존 DB 로직 그대로 처리
+1. 요청된 날짜 범위 내의 `product:sales:{yyyyMMdd}` 키들을 `ZUNIONSTORE`로 조합하여 캐싱
+2. TTL 자정까지 세팅(`EXPIREAT`)
 
 ### 🤔 상품 랭킹 중에 동일한 판매량이 존재한다면?
 
