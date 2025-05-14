@@ -7,7 +7,7 @@
 - 자료구조: Sorted Sets
 - Redis Key Pattern: `product:rank:1d:20250510`
 - Members of key: `{productId}`
-- TTL: 3분
+- TTL: 5분
 
 **기간별 인기 상품 (3일, 7일)**
 
