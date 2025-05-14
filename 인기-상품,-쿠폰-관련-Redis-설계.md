@@ -2,14 +2,19 @@
 
 ### 🏗️ Redis 설계
 
-**당일 인기 상품 (실시간)**
+**당일 인기 상품 (실시간성)**
+
+- 자료구조: Sorted Sets
+- Redis Key Pattern: `product:rank:1d:20250510`
+- Members of key: `{productId}`
+- TTL: 3분
 
 **기간별 인기 상품 (3일, 7일)**
 
 - 자료구조: Sorted Sets
 - Redis Key Pattern: `product:rank:%d:20250510`
 - Members of key: `{productId}`
-- TTL: 1일
+- TTL: 25시간
 - 3일 및 7일 단위 인기 상품 랭킹을 저장
 
 **날짜별 인기 상품**
