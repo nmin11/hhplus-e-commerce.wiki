@@ -54,7 +54,7 @@ ZREVRANGE product:rank:3d:20250510 0 4 WITHSCORES
 7일 이내의 요청인 경우
 
 - 요청된 날짜 범위 내의 `product:sales:{yyyyMMdd}` 키들을 `ZUNIONSTORE`로 조합하여 캐싱
-- TTL 자정까지 세팅(`EXPIREAT`)
+- TTL 1시간
 
 7일보다 긴 기간의 요청인 경우
 
