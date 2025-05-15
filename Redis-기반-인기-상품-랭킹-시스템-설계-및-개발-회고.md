@@ -172,6 +172,8 @@ fun getProductRanks(since: LocalDate, periodKey: String): List<ProductInfo.Rank>
   - 7일 이내에 대한 요청이면 `ZUNIONSTORE` 작업 진행 후 1시간 캐싱
   - 7일 범위 밖에 대한 요청이면 DB 조회 후 1시간 캐싱
 
+<br>
+
 ## 4. 추가로 고려해볼 만한 사항들
 
 이번 과제에서는 주어진 범위(일간, 3일, 7일) 단위의 인기 상품 랭킹을 구현하는 데에 초점을 맞추었습니다.  
