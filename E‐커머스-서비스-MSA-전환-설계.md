@@ -32,7 +32,7 @@
 이 방식은 전환 작업에 따른 장애 발생 시의 영향 범위를 최소화할 수 있으며, 또한 문제가 발생했을 때에도 빠르게 원래 구조로 복구할 수 있다는 장점이 있습니다.  
 또한 배포 및 운영에 대한 부담도 분산시킬 수 있습니다.
 
-![separated-payment](https://github.com/user-attachments/assets/bec7edfe-68c6-403e-922b-11288db70f6d)
+![separated-payment](./msa-transition-design/separated-payment.svg)
 
 도메인 분리의 순서를 정하기 위해서는 각 도메인들의 병렬 확장의 수요를 파악할 필요가 있습니다.  
 우리 서비스 같은 경우에는 특히 **결제 도메인**이 비즈니스적으로도 가장 민감한 영역이며, 이벤트성 트래픽에 가장 큰 영향을 받을 수 있기 때문에 최우선적으로 분리해야 할 대상이라고 볼 수 있습니다.
@@ -94,7 +94,7 @@ fun pay(command: PaymentCommand): PaymentResult {
 
 ### Saga orchestration 패턴
 
-![orchestrator-example](https://github.com/user-attachments/assets/b7c8655c-3ea0-4d53-9849-530adc99cdb1)
+![orchestrator-example](./msa-transition-design/orchestrator-example.jpeg)
 
 \* 이미지 출처: [LinkedIn - Do you know how the orchestration-based saga works?](https://www.linkedin.com/pulse/do-you-know-how-orchestration-based-saga-works-siva-nadupuru/)
 
@@ -112,24 +112,9 @@ Saga 패턴에는 대표적인 2가지 방식이 존재합니다.
 Spring의 `@EventListener` 기능을 중점적으로 활용해서 이벤트 기반 오케스트레이션을 구현했습니다.  
 도메인들의 모든 동작은 각자의 EventListener에서 처리되고, 오케스트레이터는 이벤트 수신 및 전송을 통해서 결제의 전체 흐름을 제어합니다.
 
-이벤트의 흐름이 다음과 같이 작동하도록 구현했습니다.
-
-1. `PaymentInitiatedEvent`
-2. `StockDecreaseRequestedEvent`
-3. `StockDecreasedEvent`
-4. (쿠폰이 있는 경우) `CouponUseRequestedEvent`
-5. (쿠폰이 있는 경우) `CouponUsedEvent`
-6. `BalanceDeductRequestedEvent`
-7. `BalanceDeductedEvent`
-8. `PaymentCreateRequestedEvent`
-9. `PaymentCreatedEvent`
-10. `StatisticRecordRequestedEvent`
-11. `StatisticRecordedEvent`
-12. `PaymentCompletedEvent`
-
 ### 결제 Sequence Diagram
 
-이에 따라 결제 로직에 대한 Sequence Diagram이 다음과 같이 변경되었습니다.
+결제 로직을 Orchestration 방식의 Event 기반 아키텍처로 변경했으며, 이에 따라 Sequence Diagram이 다음과 같이 변경되었습니다.
 
 **AS-IS**
 
@@ -196,11 +181,11 @@ sequenceDiagram
 
 결제 Success Flow
 
-![payment-sequence-diagram-success-flow drawio](https://github.com/user-attachments/assets/48d971ce-777c-41ee-8c12-58e577ea0953)
+![payment-sequence-diagram-success-flow](./msa-transition-design/payment-sequence-diagram-success-flow.drawio.svg)
 
 결제 Fail Flow
 
-![payment-sequence-diagram-fail-flow drawio](https://github.com/user-attachments/assets/7efbcdcc-8601-4d7c-9348-aff38b95937e)
+![payment-sequence-diagram-fail-flow](./msa-transition-design/payment-sequence-diagram-fail-flow.drawio.svg)
 
 이로써 결제 도메인에 대한 '이벤트 기반 논리적 분리 작업'을 수행할 수 있었습니다.  
 이 작업으로 인해 도메인 경계에 기반한 트랜잭션 분산 및 보상 트랜잭션 기반의 복구 기능을 갖춘 구조로 전환할 수 있었습니다.  
