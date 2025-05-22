@@ -32,7 +32,7 @@
 이 방식은 전환 작업에 따른 장애 발생 시의 영향 범위를 최소화할 수 있으며, 또한 문제가 발생했을 때에도 빠르게 원래 구조로 복구할 수 있다는 장점이 있습니다.  
 또한 배포 및 운영에 대한 부담도 분산시킬 수 있습니다.
 
-![separated-payment](./msa-transition-design/separated-payment.svg)
+![separated-payment](https://github.com/user-attachments/assets/18509d03-6cb9-4894-ae46-4c07190fca83)
 
 도메인 분리의 순서를 정하기 위해서는 각 도메인들의 병렬 확장의 수요를 파악할 필요가 있습니다.  
 우리 서비스 같은 경우에는 특히 **결제 도메인**이 비즈니스적으로도 가장 민감한 영역이며, 이벤트성 트래픽에 가장 큰 영향을 받을 수 있기 때문에 최우선적으로 분리해야 할 대상이라고 볼 수 있습니다.
@@ -94,7 +94,7 @@ fun pay(command: PaymentCommand): PaymentResult {
 
 ### Saga orchestration 패턴
 
-![orchestrator-example](./msa-transition-design/orchestrator-example.jpeg)
+![orchestrator-example](https://github.com/user-attachments/assets/bba7f6f4-a755-4bbb-927a-b42d88790eeb)
 
 \* 이미지 출처: [LinkedIn - Do you know how the orchestration-based saga works?](https://www.linkedin.com/pulse/do-you-know-how-orchestration-based-saga-works-siva-nadupuru/)
 
@@ -181,11 +181,11 @@ sequenceDiagram
 
 결제 Success Flow
 
-![payment-sequence-diagram-success-flow](./msa-transition-design/payment-sequence-diagram-success-flow.drawio.svg)
+![payment-sequence-diagram-success-flow drawio](https://github.com/user-attachments/assets/11a08792-395c-4e22-82d3-5c42b71541ca)
 
 결제 Fail Flow
 
-![payment-sequence-diagram-fail-flow](./msa-transition-design/payment-sequence-diagram-fail-flow.drawio.svg)
+![payment-sequence-diagram-fail-flow drawio](https://github.com/user-attachments/assets/b0a5647b-39e2-4190-be3f-4c6736603062)
 
 이로써 결제 도메인에 대한 '이벤트 기반 논리적 분리 작업'을 수행할 수 있었습니다.  
 이 작업으로 인해 도메인 경계에 기반한 트랜잭션 분산 및 보상 트랜잭션 기반의 복구 기능을 갖춘 구조로 전환할 수 있었습니다.  
