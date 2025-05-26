@@ -99,7 +99,7 @@ offset은 Kafka 내부 Topic인 `__consumer_offsets`에 저장됩니다.
 만약 자동 커밋 주기를 변경하고 싶다면 `auto.commit.interval.ms` 옵션을 통해 조정할 수도 있습니다.  
 수동 커밋 방식의 경우, Consumer에서 메시지를 처리한 이후 명시적으로 커밋을 해주어야만 합니다.
 
-### Consumer의 개수는 Partition의 개수와 같거나 작아야 한다
+### Consumer의 개수는 Partition의 개수와 같거나 보다 작아야 한다
 
 ![no-matching-consumer](https://github.com/user-attachments/assets/292089a4-3938-46d5-939b-eb67e7ca36db)
 
