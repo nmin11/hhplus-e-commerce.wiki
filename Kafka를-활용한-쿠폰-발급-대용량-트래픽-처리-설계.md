@@ -54,7 +54,7 @@ Redis에서의 발급 단계가 성공적으로 완수된 이후에는 Kafka를 
 
 **TO-BE**
 
-![coupon-issue-sequence drawio](https://github.com/user-attachments/assets/5d23f0cb-9183-4ae2-8cad-26e5a421b085)
+![coupon-issue-sequence drawio](https://github.com/user-attachments/assets/37c96e80-4ebb-4949-a671-671d14bdd913)
 
 이번 설계에서는 Redis를 통한 쿠폰 발급 성공 직후 Kafka 메시지를 발행하고, 메인 로직에서는 더 이상 DB 반영을 기다리지 않고 즉시 응답을 반환하는 구조로 변경되었습니다.  
 이로 인해 쿠폰 발급에 대한 DB 반영 작업은 Kafka Consumer가 비동기적으로 처리하며, 또한 메시지는 배치로 처리되기 때문에 잦은 커넥션 연결 및 해제 없이 보다 안정적으로 쿠폰 변경 내역을 일괄 반영할 수 있게 되었습니다.
